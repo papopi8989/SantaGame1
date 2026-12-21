@@ -72,25 +72,28 @@
       text-shadow: 0 2px 5px rgba(0,0,0,0.5);
     }
 
-    /* 時計：iPhone風 */
+    /* 時計：太い半透明ガラス風 */
     #clock {
       margin-top: 5px;
 
-      font-family:
-        -apple-system,
-        BlinkMacSystemFont,
-        "Helvetica Neue",
-        sans-serif;
+      font-family: "MingLiU_HKSCS-ExtB", sans-serif;
 
-      font-size: clamp(90px, 22vw, 145px);
-      font-weight: 200;
+      font-size: clamp(100px, 25vw, 155px);
+      font-weight: 900;
       line-height: 1.1;
       letter-spacing: -5px;
 
-      color: #e8d5ff;
+      /* 半透明の薄紫色 */
+      color: rgba(225, 205, 255, 0.48);
 
+      /* ガラスの縁 */
+      -webkit-text-stroke: 1px rgba(255, 255, 255, 0.65);
+
+      /* 光の反射 */
       text-shadow:
-        0 2px 5px rgba(0,0,0,0.12);
+        0 1px 2px rgba(255, 255, 255, 0.8),
+        0 -1px 3px rgba(190, 160, 255, 0.35),
+        0 4px 8px rgba(100, 70, 150, 0.18);
     }
 
     /* LINE通知カード */
@@ -151,13 +154,14 @@
       font-size: 13px;
     }
 
-    /* 通知本文 */
+    /* 通知タイトル */
     #notification-title {
       font-size: 16px;
       font-weight: bold;
       margin-bottom: 6px;
     }
 
+    /* 通知本文 */
     #notification-message {
       font-size: 14px;
       line-height: 1.5;
@@ -246,6 +250,7 @@
       width: 100%;
       height: 100%;
     }
+
   </style>
 </head>
 
@@ -282,6 +287,7 @@
 
     </div>
 
+    <!-- タップ案内 -->
     <div id="tap-guide">
       通知をタップして開く
     </div>
@@ -291,23 +297,19 @@
 
       <!-- ライト -->
       <div class="lock-button">
-
         <svg viewBox="0 0 32 32">
           <path d="M11 5h10v4H11z" />
           <path d="M10 10h12v5l-3 4v8h-6v-8l-3-4z" />
           <path d="M14 23h4" />
         </svg>
-
       </div>
 
       <!-- カメラ -->
       <div class="lock-button">
-
         <svg viewBox="0 0 32 32">
           <path d="M5 11h5l2-3h8l2 3h5v15H5z" />
           <circle cx="16" cy="18" r="5" />
         </svg>
-
       </div>
 
     </div>
@@ -483,15 +485,11 @@
 
         typebot: "paku89",
 
-
         /* 現在の入力ブロックを記録 */
 
         onNewInputBlock: (inputBlock) => {
-
           currentInputBlock = inputBlock;
-
         },
-
 
         /* 回答が送信されたとき */
 
