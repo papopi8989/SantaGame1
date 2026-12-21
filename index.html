@@ -72,22 +72,22 @@
       text-shadow: 0 2px 5px rgba(0,0,0,0.5);
     }
 
-    /* 時計：太い半透明ガラス風 */
+    /* 時計 */
     #clock {
       margin-top: 5px;
 
-      font-family: "MingLiU_HKSCS-ExtB", sans-serif;
+      font-family:
+        "ヒラギノ明朝 ProN W6",
+        "Hiragino Mincho ProN",
+        serif;
 
       font-size: clamp(100px, 25vw, 155px);
-      font-weight: 900;
+      font-weight: 600;
       line-height: 1.1;
       letter-spacing: -5px;
 
       /* 半透明の薄紫色 */
       color: rgba(225, 205, 255, 0.48);
-
-      /* ガラスの縁 */
-      -webkit-text-stroke: 1px rgba(255, 255, 255, 0.65);
 
       /* 光の反射 */
       text-shadow:
@@ -490,6 +490,7 @@
         onNewInputBlock: (inputBlock) => {
           currentInputBlock = inputBlock;
         },
+
 
         /* 回答が送信されたとき */
 
